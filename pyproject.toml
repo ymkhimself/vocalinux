@@ -39,6 +39,7 @@ classifiers = [
 ]
 dependencies = [
     "vosk>=0.3.45",
+    "opencc-python-reimplemented>=0.1.7",
     "pywhispercpp>=1.2.0",
     "pydub>=0.25.1",
     "pynput>=1.7.6",

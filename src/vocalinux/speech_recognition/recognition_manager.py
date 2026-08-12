@@ -25,6 +25,7 @@ from ..utils.paths import models_dir
 from ..utils.vosk_model_info import SUPPORTED_LANGUAGES, VOSK_MODEL_INFO
 from ..utils.whispercpp_model_info import WHISPERCPP_MODEL_INFO, get_model_path, is_model_downloaded
 from ..version import __version__
+from .chinese_converter import convert_chinese_script
 from .command_processor import CommandProcessor
 from .silero_vad import SILERO_CHUNK_SIZE, load_silero_vad
 
@@ -2941,6 +2942,8 @@ class SpeechRecognitionManager:
                 # Voice commands disabled - pass text through directly (Whisper handles punctuation)
                 processed_text = text.strip()
                 actions = []
+
+            processed_text = convert_chinese_script(processed_text, self.language)
 
             # Call text callbacks with processed text
             logger.debug(

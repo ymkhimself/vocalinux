@@ -37,8 +37,14 @@ SUPPORTED_LANGUAGES = {
         "whisper": "ca",
         "vosk": "vosk-model-small-ca-0.4",
     },
-    "zh": {
-        "name": "Chinese",
+    "zh-cn": {
+        "name": "Chinese (Simplified)",
+        "whisper": "zh",
+        "vosk": "vosk-model-small-cn-0.22",
+    },
+    "zh-tw": {
+        "name": "Chinese (Traditional)",
+        # Whisper uses the same language code for Simplified and Traditional Chinese.
         "whisper": "zh",
         "vosk": "vosk-model-small-cn-0.22",
     },
@@ -178,7 +184,6 @@ SUPPORTED_LANGUAGES = {
         "vosk": "vosk-model-small-vn-0.4",
     },
 }
-
 
 # VOSK model metadata for display and download path resolution.
 # When Alphacephei only ships a small model, medium/large point at that same
